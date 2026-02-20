@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCCMS - Smart City Complaint Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">SCCMS <span class="logo-sub">Smart City</span></a>
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="#complaints">Complaints</a>
+        <a href="#projects">Projects</a>
+        <a href="#events">Events</a>
+        <button type="button" id="sos-btn" class="sos-btn" aria-expanded="false" aria-haspopup="true">SOS</button>
+        <a href="#login" class="btn btn-primary">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- SOS Dropdown -->
+  <div id="sos-dropdown" class="sos-dropdown hidden">
+    <div class="sos-dropdown-inner">
+      <h3>Report Emergency</h3>
+      <form id="sos-form">
+        <fieldset>
+          <legend>Emergency reason</legend>
+          <label><input type="radio" name="reason" value="health"> Health Emergency</label>
+          <label><input type="radio" name="reason" value="safety"> Safety Threat</label>
+          <label><input type="radio" name="reason" value="accident"> Accident</label>
+          <label><input type="radio" name="reason" value="fire"> Fire</label>
+          <label><input type="radio" name="reason" value="other"> Other</label>
+        </fieldset>
+        <div id="other-details" class="hidden">
+          <label>Additional details <textarea name="details" rows="2" placeholder="Describe the situation..."></textarea></label>
+        </div>
+        <p class="sos-note">Your location will be shared with the relevant department.</p>
+        <div class="sos-actions">
+          <button type="button" class="btn btn-secondary" id="sos-cancel">Cancel</button>
+          <button type="submit" class="btn btn-sos">Send SOS</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <h1>Welcome to Smart City Complaint Management</h1>
+        <p>Report issues, get help, and shape your city. One platform for all civic engagement.</p>
+        <div class="hero-cards">
+          <a href="#complaints" class="card">
+            <span class="card-icon">Complaints</span>
+            <h2>File a Complaint</h2>
+            <p>Report potholes, drainage, water supply, and more with location pinning.</p>
+          </a>
+          <a href="#" class="card card-sos" onclick="document.getElementById('sos-btn').click(); return false;">
+            <span class="card-icon">SOS</span>
+            <h2>Emergency SOS</h2>
+            <p>One-click emergency reporting. Help notified with your location.</p>
+          </a>
+          <a href="#projects" class="card">
+            <span class="card-icon">Vote</span>
+            <h2>Projects & Events</h2>
+            <p>Vote on upcoming projects and share community events.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="complaints" class="section">
+      <div class="container">
+        <h2>File a Complaint</h2>
+        <p>Report infrastructure issues. Departments respond within 48 hours.</p>
+        <div class="complaint-form">
+          <label>Category
+            <select>
+              <option value="">Select...</option>
+              <option>Pothole</option>
+              <option>Drainage</option>
+              <option>Water Supply</option>
+              <option>Electricity</option>
+              <option>Building</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Location <input type="text" placeholder="Enter address or pick on map"></label>
+          <label>Description <textarea rows="3" placeholder="Describe the issue..."></textarea></label>
+          <button type="button" class="btn btn-primary">Submit Complaint</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <h2>Projects & Policies</h2>
+        <p>Vote on upcoming projects and policies.</p>
+        <div class="project-cards">
+          <article class="project-card">
+            <h3>Road Widening - Main Street</h3>
+            <p>Planned expansion to 4 lanes with pedestrian pathways. Expected Q3 2025.</p>
+            <div class="project-votes">
+              <span>1,234</span>
+              <span>89</span>
+              <div class="vote-btns">
+                <button type="button" class="vote-btn" data-vote="like">Like</button>
+                <button type="button" class="vote-btn" data-vote="dislike">Dislike</button>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <h3>New Park - East Block</h3>
+            <p>Proposed community park with playground and walking trails.</p>
+            <div class="project-votes">
+              <span>892</span>
+              <span>45</span>
+              <div class="vote-btns">
+                <button type="button" class="vote-btn" data-vote="like">Like</button>
+                <button type="button" class="vote-btn" data-vote="dislike">Dislike</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="events" class="section">
+      <div class="container">
+        <h2>Community Events</h2>
+        <p>Share and discover community events.</p>
+        <div class="event-list">
+          <div class="event-card">
+            <h3>Community Cleanup Day</h3>
+            <p>Feb 25, 2025 · Central Park</p>
+          </div>
+          <div class="event-card">
+            <h3>Festival Celebration</h3>
+            <p>Mar 10, 2025 · Town Square</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-primary">Share Event</button>
+      </div>
+    </section>
+
+    <section id="login" class="section login-section">
+      <div class="container">
+        <div class="login-card">
+          <h2>Login</h2>
+          <div class="login-tabs">
+            <button type="button" class="tab active" data-tab="citizen">Citizen (Aadhaar)</button>
+            <button type="button" class="tab" data-tab="admin">Admin</button>
+          </div>
+          <div id="citizen-form" class="login-form">
+            <label>Aadhaar Number <input type="text" placeholder="12-digit Aadhaar" maxlength="12" inputmode="numeric"></label>
+            <button type="button" class="btn btn-primary">Request OTP</button>
+          </div>
+          <div id="admin-form" class="login-form hidden">
+            <label>Email <input type="email" placeholder="admin@city.gov"></label>
+            <label>Password <input type="password" placeholder="••••••••"></label>
+            <button type="button" class="btn btn-primary">Login</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>SCCMS - Smart City Complaint Management System</p>
+      <div>
+        <a href="#">Contact</a>
+        <a href="#">Privacy</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
